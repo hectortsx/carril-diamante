@@ -192,11 +192,20 @@ TTL: 300
 
 ## Registrar Details
 
-**Current Registrar:** _______________  
-**Registrar Username:** _______________  
-**Auth Code:** _______________  
-**Domain Lock Status:** _______________  
-**Registrar Support:** _______________  
+**Current Registrar:** Squarespace Domains II LLC  
+**Registrar IANA ID:** 895  
+**Domain Status:** Active  
+**Domain Created:** 2023-03-01  
+**Domain Expires:** 2028-03-01  
+**Current Nameservers:** Google Domains  
+  - ns-cloud-e1.googledomains.com
+  - ns-cloud-e2.googledomains.com
+  - ns-cloud-e3.googledomains.com
+  - ns-cloud-e4.googledomains.com
+
+**Domain Lock Status:** ✅ Unlocked (2026-11-19)  
+**Auth Code:** ⏳ Waiting for email from Squarespace  
+**Registrar URL:** https://domains2.squarespace.com  
 
 ---
 
@@ -224,21 +233,49 @@ If anything goes wrong:
 
 ---
 
-## Next Steps
+## Transfer Progress
+
+### Phase: Auth Code & Email Records
+
+- [x] Email records documented from current DNS
+- [ ] Email records added to Route 53 (MX, SPF, DKIM, DMARC)
+- [x] Domain unlocked at Squarespace
+- [x] Auth code requested from Squarespace
+- [ ] Auth code received (⏳ WAITING FOR EMAIL)
+- [ ] Start transfer in Route 53
+
+### Once Auth Code Arrives
+
+1. Check inbox for email from Squarespace with auth code
+2. Subject should contain "Authorization Code" or "Transfer Code"
+3. Copy the auth code
+4. Ready to proceed with Route 53 transfer
+
+### Next Steps (In Order)
 
 1. ✅ Email records documented
-2. ⏳ Add email records to Route 53
-3. ⏳ Identify current registrar
-4. ⏳ Obtain auth code
-5. ⏳ Start domain transfer
-6. ⏳ Authorize transfer email
-7. ⏳ Wait for transfer completion
+2. ⏳ **Add email records to Route 53** (5 MX + SPF + DKIM + DMARC)
+3. ⏳ **Wait for Squarespace auth code email**
+4. ⏳ Start domain transfer in Route 53 (with auth code)
+5. ⏳ Authorize transfer via email from Squarespace
+6. ⏳ Wait for transfer completion (1-7 days)
+7. ⏳ Verify nameservers changed to Route 53
 8. ⏳ Create CloudFront distribution (Phase 3)
 9. ⏳ Add website A/AAAA records to Route 53
 10. ⏳ Verify website live
 
 ---
 
+## Current Status
+
+**Date:** 2026-11-19  
+**Domain Status:** Unlocked, auth code requested  
+**Transfer Status:** Waiting for authorization code email from Squarespace  
+**Email Records Status:** Ready to add to Route 53  
+**Next Action:** ⏳ Check email for auth code
+
+---
+
 **Last Updated:** 2026-11-19  
 **Updated By:** Claude  
-**Status:** Ready for transfer
+**Status:** Awaiting Squarespace auth code email
