@@ -6,6 +6,64 @@
 
 ---
 
+## 📈 Deployment Timeline
+
+```
+START (2026-11-17)
+    ↓
+✅ Website Built & Tested
+    ↓
+✅ Git Repository Created
+    ↓
+✅ AWS Infrastructure Phase 1-2
+    ├─ S3 Bucket
+    ├─ ACM Certificate (requested)
+    ├─ Route 53 Hosted Zone
+    ├─ CloudFront OAC
+    └─ Security Headers Policy
+    ↓
+✅ Email Records Protected
+    ├─ MX records (5)
+    ├─ SPF record
+    └─ DMARC record
+    ↓
+✅ Domain Transfer Initiated (2026-11-19)
+    └─ Auth code: E6H2OVZtxD31!@Aa
+    ↓
+⏳ CURRENT: Awaiting Squarespace Auth Email (Expected 2026-11-20)
+    └─ Will contain: Authorization link to confirm transfer
+    ↓
+⏳ Authorize Transfer (Expected 2026-11-20)
+    └─ Click link in Squarespace email
+    ↓
+⏳ Domain Transfer Processing (1-7 days, ~2026-11-20 to 2026-11-26)
+    ├─ Nameservers update to Route 53
+    ├─ Email records active
+    └─ Website records ready to add
+    ↓
+⏱️ Contact AWS for CloudFront Verification (Parallel)
+    └─ Expected: Within 1-2 hours
+    ↓
+⏱️ Create CloudFront Distribution (Phase 3)
+    └─ After: AWS verification
+    ↓
+⏱️ Add Website DNS Records (Phase 4)
+    └─ After: Domain transfer completes
+    ↓
+⏱️ Deploy Site to S3 (Phase 5)
+    └─ After: CloudFront created
+    ↓
+⏱️ Verify & Test (Final checks)
+    ├─ HTTPS works
+    ├─ Security headers present
+    ├─ All pages load
+    └─ Email still works
+    ↓
+🎉 LIVE on carrildiamante.com (Expected ~2026-11-28)
+```
+
+---
+
 ## 🎯 Project Overview
 
 Deploy carrildiamante.com to AWS:
