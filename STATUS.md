@@ -1,8 +1,8 @@
 # Carril Diamante — Deployment Status
 
-**Last Updated:** 2026-11-19  
-**Overall Progress:** 65% Complete  
-**Next Critical Action:** Squarespace auth code email
+**Last Updated:** 2026-11-19 (Transfer initiated!)  
+**Overall Progress:** 75% Complete  
+**Next Critical Action:** Authorize transfer via Squarespace email
 
 ---
 
@@ -161,8 +161,8 @@ Deploy Site Content to S3
 | Milestone | Timeline | Status |
 |-----------|----------|--------|
 | Email records added | ✅ Done | 2026-11-19 |
-| Auth code from Squarespace | ⏳ Hours | 2026-11-19 |
-| Domain transfer requested | ⏳ When code arrives | 2026-11-19 |
+| Auth code obtained | ✅ Done | 2026-11-19 |
+| Domain transfer initiated | ✅ Done | 2026-11-19 |
 | Squarespace auth email | ⏳ 1 day | 2026-11-20 |
 | Transfer complete | ⏳ 1-7 days | 2026-11-20 to 2026-11-26 |
 | CloudFront created | ⏳ After transfer | 2026-11-26+ |
