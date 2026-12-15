@@ -1,8 +1,8 @@
 # Carril Diamante — Deployment Status
 
-**Last Updated:** 2026-11-19 (Transfer initiated!)  
-**Overall Progress:** 75% Complete  
-**Next Critical Action:** Authorize transfer via Squarespace email
+**Last Updated:** 2026-12-15 (Transfer authorized & in Route 53!)  
+**Overall Progress:** 80% Complete  
+**Next Critical Action:** Contact AWS Support for CloudFront account verification
 
 ---
 
@@ -112,10 +112,10 @@ Deploy carrildiamante.com to AWS:
 ### Domain Transfer to Route 53
 - [x] Domain unlocked at Squarespace
 - [x] Auth code requested (Squarespace)
-- [ ] Auth code received (⏳ WAITING FOR EMAIL)
-- [ ] Transfer initiated in Route 53
-- [ ] Transfer authorization email from Squarespace
-- [ ] Transfer completed (1-7 days)
+- [x] Auth code received (2026-12-15) — Oj7WZDFKSdQ1!@Aa
+- [x] Transfer initiated in Route 53 (2026-12-15, 12:11 UTC)
+- [x] Transfer status: **In progress** (Operation ID: ac6e6370-29a7-40b8-bf8c-ef85c5918c34)
+- [ ] Transfer completed (⏳ 1-7 days expected, ~2026-12-20)
 
 ### ACM Certificate Validation
 - [x] Certificate requested
@@ -187,30 +187,39 @@ Deploy Site Content to S3
 
 ---
 
-## 📋 Immediate Next Steps
+## 📋 Immediate Next Steps & Action Items
 
-### TODAY
-1. ⏳ **Wait for Squarespace auth code email**
-   - Should arrive within hours
-   - Check inbox for "Authorization Code" or "Transfer Code"
+### 🎯 ACTION ITEMS (Do These Now - While Waiting for Domain Transfer)
 
-2. ✅ **Email records protected** (DONE)
-   - MX, SPF, DMARC in Route 53
-   - Ready for transfer
+**#1: PRIORITY** - Contact AWS Support for CloudFront Account Verification
+- [ ] Go to AWS Console → Support Center → Create case
+- [ ] Subject: "New account CloudFront distribution request - savio-websites (847120607923)"
+- [ ] Description: "Account flagged as new, needs verification to create CloudFront distributions"
+- [ ] Expected resolution time: 24-48 hours
+- [ ] ⏰ **Do this TODAY** — prevents delays when domain transfer completes
 
-### WHEN AUTH CODE ARRIVES
-1. Reply with the auth code
-2. I'll initiate Route 53 transfer immediately
-3. Monitor for Squarespace authorization email
-4. Authorize transfer (click link)
+**#2: Verify Setup is Ready**
+- [ ] Review `infra/setup_cloudfront.py` — ready to execute?
+- [ ] Check `infra/security-headers.json` — headers configured correctly?
+- [ ] Confirm `infra/iam/carrildiamante-deployer-policy.json` — IAM policy correct?
+- [ ] Test local website at http://localhost:8765 — looks good?
 
-### AFTER DOMAIN TRANSFER COMPLETES (1-7 days)
-1. Add ACM validation CNAME (if not already done)
-2. Create CloudFront distribution (Phase 3)
-3. Add website DNS records (Phase 4)
-4. Deploy site to S3 (Phase 5)
-5. Verify everything works
-6. **LIVE!**
+**#3: Monitor Domain Transfer**
+- [ ] Run daily: `dig carrildiamante.com NS +short`
+- [ ] ✅ When you see: `ns-*.awsdns-*.com` → Transfer is COMPLETE
+- [ ] 📧 Notify when transfer shows as complete
+
+### AFTER DOMAIN TRANSFER COMPLETES (1-7 days, expected ~2026-12-20)
+1. [ ] Verify nameservers changed to Route 53
+2. [ ] Confirm AWS CloudFront account verification approved
+3. [ ] Run: `python3 infra/setup_cloudfront.py` (Phase 3-4)
+4. [ ] Add A/AAAA alias records to Route 53 (pointing to CloudFront)
+5. [ ] Upload site content to S3 bucket
+6. [ ] Test HTTPS works on carrildiamante.com
+7. [ ] Verify security headers present
+8. [ ] Test all pages load correctly
+9. [ ] Verify email still works
+10. **🎉 LIVE!**
 
 ---
 
@@ -219,13 +228,13 @@ Deploy Site Content to S3
 | Milestone | Timeline | Status |
 |-----------|----------|--------|
 | Email records added | ✅ Done | 2026-11-19 |
-| Auth code obtained | ✅ Done | 2026-11-19 |
-| Domain transfer initiated | ✅ Done | 2026-11-19 |
-| Squarespace auth email | ⏳ 1 day | 2026-11-20 |
-| Transfer complete | ⏳ 1-7 days | 2026-11-20 to 2026-11-26 |
-| CloudFront created | ⏳ After transfer | 2026-11-26+ |
-| DNS propagated | ⏳ 24-48 hrs | 2026-11-26 to 2026-11-28 |
-| **LIVE** | ⏳ ~1 week | ~2026-11-28 |
+| Auth code obtained | ✅ Done | 2026-12-15 |
+| Transfer initiated in Route 53 | ✅ Done | 2026-12-15 |
+| Contact AWS for verification | ⏳ TODAY | 2026-12-15 |
+| Transfer complete (nameservers update) | ⏳ 1-7 days | ~2026-12-20 |
+| CloudFront created | ⏳ After transfer | 2026-12-20+ |
+| DNS propagated | ⏳ 24-48 hrs | 2026-12-20 to 2026-12-22 |
+| **LIVE** | ⏳ ~1 week | ~2026-12-22 |
 
 ---
 
@@ -264,16 +273,24 @@ Deploy Site Content to S3
 
 ## ⚠️ Current Blockers
 
-**#1: Squarespace Auth Code (CRITICAL)**
-- Status: Requested, not yet received
-- Impact: Can't start domain transfer
-- ETA: Within hours
-- Action: Check email, reply when received
+**#1: Domain Transfer Completion (BLOCKING)**
+- Status: In progress at Squarespace (initiated 2026-12-15)
+- Impact: Can't create CloudFront or add website records until transfer completes
+- ETA: 1-7 days (~2026-12-20)
+- Action: Monitor with `dig carrildiamante.com NS +short` daily
+- When complete: Nameservers will show `ns-*.awsdns-*.com`
 
-**#2: ACM Certificate Validation**
-- Status: Certificate created, needs CNAME validation
-- Impact: CloudFront can't use certificate until issued
-- Action: Add CNAME record to Route 53 (can do anytime)
+**#2: AWS CloudFront Account Verification (BLOCKING)**
+- Status: Account flagged as new, needs verification
+- Impact: Can't create CloudFront distributions without approval
+- ETA: 24-48 hours (if requested TODAY)
+- Action: Contact AWS Support immediately (create support case)
+- Priority: HIGH — do this in parallel with domain transfer wait
+
+**#3: ACM Certificate Validation (Optional)**
+- Status: Certificate created, can wait for validation
+- Impact: Validation CNAME needs to be added after domain transfer completes
+- Action: Add CNAME record to Route 53 (do after transfer completes)
 
 ---
 
