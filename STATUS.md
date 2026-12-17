@@ -1,8 +1,8 @@
 # Carril Diamante — Deployment Status
 
-**Last Updated:** 2026-12-15 (Transfer authorized & in Route 53!)  
+**Last Updated:** 2026-12-17 (Transfer authorization complete, waiting for nameserver switch)  
 **Overall Progress:** 80% Complete  
-**Next Critical Action:** Contact AWS Support for CloudFront account verification
+**Next Critical Action:** Monitor nameserver update (1-3 days), then contact AWS Support for CloudFront account verification
 
 ---
 
